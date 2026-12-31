@@ -24,28 +24,17 @@ jobs:
       - name: Fetch single-file game
         run: |
           mkdir -p site
-          curl -L --fail --retry 3 -o site/index.html "https://aka.doubaocdn.com/s/tP06xRubUf"
+          curl -L --fail --retry 3 -o site/index.html "https://aka.doubaocdn.com/s/4pVqMzBzTV"
           test $(stat -c%s site/index.html) -gt 10000000
           touch site/.nojekyll
-      - name: Enable Pages API
-        id: enable
-        run: |
-          code=$(curl -s -o resp.json -w "%{http_code}" -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" https://api.github.com/repos/${{ github.repository }}/pages -d '{"build_type":"workflow"}')
-          echo "code=$code"
-          cat resp.json
-          { echo "http=$code"; cat resp.json; } > site/status.txt
-          echo "code=$code" >> $GITHUB_OUTPUT
       - name: Setup Pages
-        if: steps.enable.outputs.code == '201' || steps.enable.outputs.code == '200' || steps.enable.outputs.code == '409' || steps.enable.outputs.code == '422'
         uses: actions/configure-pages@v5
       - name: Upload artifact
-        if: steps.enable.outputs.code == '201' || steps.enable.outputs.code == '200'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
       - name: Deploy to GitHub Pages
         id: deployment
-        if: steps.enable.outputs.code == '201' || steps.enable.outputs.code == '200'
         uses: actions/deploy-pages@v4
       - name: Backup publish to gh-pages branch
         if: always()
