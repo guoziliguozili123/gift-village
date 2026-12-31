@@ -19,7 +19,7 @@ jobs:
       - name: Fetch single-file game
         run: |
           mkdir -p site
-          curl -L --fail --retry 3 -o site/index.html "https://aka.doubaocdn.com/s/4pVqMzBzTV"
+          curl -L --fail --retry 3 -o site/index.html "https://aka.doubaocdn.com/s/TuWRACtkRs"
           test $(stat -c%s site/index.html) -gt 10000000
           touch site/.nojekyll
       - name: Publish to gh-pages branch
